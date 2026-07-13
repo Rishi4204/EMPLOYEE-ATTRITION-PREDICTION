@@ -1,0 +1,12 @@
+[project]
+name = "employee-attrition-prediction"
+version = "1.0.0"
+description = "ML pipeline predicting employee attrition — CODTECH internship (Rishikant Yadav / CITS3101)."
+authors = [{name = "Rishikant Yadav"}]
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

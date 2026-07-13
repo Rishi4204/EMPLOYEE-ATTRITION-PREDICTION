@@ -1,0 +1,5 @@
+# Methodology
+- Stratified 80/20 split on the target.
+- 5-fold CV scored on ROC-AUC (attrition is imbalanced ~16%).
+- `class_weight="balanced"` for LR/RF; GBM uses default.
+- Best model is chosen by test ROC-AUC; feature importances extracted from the winning estimator (or |coef_| for LR).

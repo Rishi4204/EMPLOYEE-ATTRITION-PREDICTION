@@ -1,0 +1,64 @@
+"""Exploratory Data Analysis figures."""
+from __future__ import annotations
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+from pathlib import Path
+
+from .config import FIGURES
+
+sns.set_theme(style="darkgrid", palette="rocket")
+
+
+def _save(fig, name: str) -> Path:
+    p = FIGURES / name
+    fig.tight_layout()
+    fig.savefig(p, dpi=120, bbox_inches="tight", facecolor="#0b1220")
+    plt.close(fig)
+    return p
+
+
+def attrition_rate_by(df: pd.DataFrame, col: str, name: str) -> Path:
+    tmp = df.assign(_flag=(df["Attrition"] == "Yes").astype(int)).groupby(col)["_flag"].mean().sort_values()
+    fig, ax = plt.subplots(figsize=(8, 4.5), facecolor="#0b1220")
+    ax.set_facecolor("#0b1220")
+    sns.barplot(x=tmp.values * 100, y=tmp.index, ax=ax, color="#f43f5e")
+    ax.set_xlabel("Attrition Rate (%)", color="white")
+    ax.set_ylabel(col, color="white")
+    ax.set_title(f"Attrition Rate by {col}", color="white")
+    ax.tick_params(colors="white")
+    return _save(fig, name)
+
+
+def income_distribution(df: pd.DataFrame) -> Path:
+    fig, ax = plt.subplots(figsize=(8, 4.5), facecolor="#0b1220")
+    ax.set_facecolor("#0b1220")
+    sns.kdeplot(data=df, x="MonthlyIncome", hue="Attrition", ax=ax, fill=True, common_norm=False, palette=["#22d3ee", "#f43f5e"])
+    ax.set_title("Monthly Income Distribution by Attrition", color="white")
+    ax.tick_params(colors="white")
+    ax.set_xlabel("Monthly Income", color="white")
+    ax.set_ylabel("Density", color="white")
+    return _save(fig, "income_dist.png")
+
+
+def age_vs_years(df: pd.DataFrame) -> Path:
+    fig, ax = plt.subplots(figsize=(8, 5), facecolor="#0b1220")
+    ax.set_facecolor("#0b1220")
+    sns.scatterplot(data=df, x="Age", y="YearsAtCompany", hue="Attrition", ax=ax, palette=["#22d3ee", "#f43f5e"], alpha=0.7)
+    ax.set_title("Age vs Years at Company", color="white")
+    ax.tick_params(colors="white")
+    ax.set_xlabel("Age", color="white"); ax.set_ylabel("Years at Company", color="white")
+    return _save(fig, "age_years.png")
+
+
+def run(df: pd.DataFrame) -> dict[str, str]:
+    figs = {
+        "dept": attrition_rate_by(df, "Department", "attr_dept.png"),
+        "overtime": attrition_rate_by(df, "OverTime", "attr_overtime.png"),
+        "jobrole": attrition_rate_by(df, "JobRole", "attr_jobrole.png"),
+        "income": income_distribution(df),
+        "age_years": age_vs_years(df),
+    }
+    return {k: str(v.name) for k, v in figs.items()}

@@ -1,0 +1,10 @@
+{
+ "cells": [
+  {"cell_type":"markdown","metadata":{},"source":["# Employee Attrition Walkthrough\n","**Author:** Rishikant Yadav  **Intern ID:** CITS3101"]},
+  {"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":["from src.loader import load\n","from src.features import engineer\n","df = engineer(load())\n","df.head()"]},
+  {"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":["from src.eda import run\n","run(load())"]},
+  {"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":["from src.pipeline import run\n","run()"]}
+ ],
+ "metadata":{"kernelspec":{"name":"python3","display_name":"Python 3"}},
+ "nbformat":4,"nbformat_minor":5
+}

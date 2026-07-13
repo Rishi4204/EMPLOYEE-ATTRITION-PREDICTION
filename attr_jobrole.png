@@ -1,0 +1,2 @@
+# Architecture
+Data flows one direction: raw CSV → engineered DataFrame → (EDA + Model) → Report. Each stage is a pure function with typed inputs, testable in isolation.
